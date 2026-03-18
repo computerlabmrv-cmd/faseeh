@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rayhan Valley · personal establishment</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e8f0f3;  /* soft valley mist */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      color: #1c2f3f;
+      padding: 1.2rem;
+    }
+
+    /* main container – like a peaceful valley */
+    .valley-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 250, 240, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      box-shadow: 0 30px 45px -20px #0d3d4c, 0 10px 25px -8px #a6c9d1;
+      overflow: hidden;
+      border: 1px solid #d5e9cf;
+    }
+
+    /* ----- header with name & peaceful touch ----- */
+    .rayhan-header {
+      background: linear-gradient(115deg, #f4fbf4, #dff0e5);
+      padding: 3rem 3rem 1.8rem 3rem;
+      border-bottom: 5px dotted #87b99b;
+      position: relative;
+    }
+
+    .rayhan-header h1 {
+      font-size: 4rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #1c4d3b;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      text-shadow: 2px 2px 0 #cae2d2;
+    }
+
+    .rayhan-header h1 i {
+      background: #fff8e7;
+      padding: 0.2rem 0.8rem 0.2rem 0.8rem;
+      border-radius: 90px;
+      font-size: 2.8rem;
+      color: #628b6f;
+      border: 3px solid #3d6b4f;
+      box-shadow: 0 7px 0 #2b543b;
+    }
+
+    .subhead-est {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 2rem;
+      margin-top: 0.8rem;
+      background: #e6ffdb;
+      padding: 0.7rem 2rem;
+      border-radius: 80px;
+      width: fit-content;
+      border: 2px solid #9ebe9b;
+      font-weight: 500;
+      color: #2a5b41;
+    }
+
+    .subhead-est i {
+      color: #cc7f2c;
+      font-size: 1.3rem;
+    }
+
+    .est-badge {
+      background: #2b5f47;
+      color: #fcf9e1;
+      border-radius: 40px;
+      padding: 0.3rem 1.4rem;
+      font-size: 1rem;
+    }
+
+    /* ----- gentle navigation (valley vibes) ----- */
+    .nav-valley {
+      display: flex;
+      flex-wrap: wrap;
+      background: #ffffffdb;
+      padding: 0.5rem 3rem;
+      gap: 2.2rem;
+      border-bottom: 1px solid #bcd9c9;
+    }
+
+    .nav-valley a {
+      padding: 1rem 0 0.7rem 0;
+      font-weight: 550;
+      color: #2c6147;
+      text-decoration: none;
+      border-bottom: 4px solid transparent;
+      transition: 0.1s;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-valley a i {
+      color: #af7e48;
+    }
+
+    .nav-valley a.active {
+      border-bottom-color: #78b894;
+      color: #1b4635;
+    }
+
+    /* ----- main intro / about section (two columns) ----- */
+    .about-valley {
+      padding: 3rem 3rem 2rem 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1.2fr;
+      gap: 2.5rem;
+      background: #fafff8;
+    }
+
+    @media (max-width: 750px) {
+      .about-valley { grid-template-columns: 1fr; }
+      .rayhan-header { padding: 2rem; }
+      .nav-valley { padding: 0 2rem; }
+      .services { padding: 2rem; }
+    }
+
+    .left-about h2 {
+      font-size: 2.2rem;
+      color: #1a4c3a;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .left-about h2 i {
+      background: #f1e1c0;
+      padding: 12px;
+      border-radius: 60%;
+      color: #5b7c4b;
+    }
+
+    .left-about p {
+      font-size: 1.15rem;
+      margin-bottom: 1.4rem;
+      color: #203e31;
+    }
+
+    .left-about .quote {
+      background: #fcf3da;
+      padding: 1rem 1.5rem;
+      border-radius: 60px 60px 60px 10px;
+      border-left: 7px solid #86aa7d;
+      font-style: italic;
+      margin-top: 1.5rem;
+    }
+
+    /* right card – quick info about establishment */
+    .valley-card {
+      background: #e7f3df;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      border: 2px solid #c7dbb7;
+      box-shadow: inset 0 -5px 0 #b1cb9e;
+    }
+
+    .valley-card h3 {
+      font-size: 1.9rem;
+      font-weight: 550;
+      color: #295f3e;
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 12px;
+    }
+
+    .detail-line {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.2rem 0;
+      background: #fffef5;
+      padding: 0.7rem 1rem;
+      border-radius: 50px;
+    }
+
+    .detail-line i {
+      width: 2.2rem;
+      height: 2.2rem;
+      background: #58855f;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .founder-tag {
+      background: #f1cfaa;
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      display: inline-block;
+      margin: 1rem 0 0.4rem;
+      font-weight: 600;
+      color: #2c4f2c;
+    }
+
+    /* ----- services section — core of establishment ----- */
+    .services {
+      padding: 2rem 3rem 3.5rem 3rem;
+      background: #fafef5;
+      border-top: 2px solid #bddab7;
+    }
+
+    .services h2 {
+      font-size: 2.4rem;
+      color: #154f33;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .services h2 i {
+      background: #dec27e;
+      padding: 12px 18px;
+      border-radius: 50px;
+      color: #314e2c;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-item {
+      background: #faf9f2;
+      border-radius: 2rem 2rem 2rem 0;
+      padding: 2rem 1.2rem 1.5rem 1.2rem;
+      border: 2px solid #cddcb9;
+      box-shadow: 0 12px 0 #b7c9a2;
+      transition: 0.1s;
+      text-align: center;
+    }
+
+    .service-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 0 #a2b991;
+    }
+
+    .service-item i {
+      font-size: 3rem;
+      background: #cbe5c2;
+      padding: 16px;
+      border-radius: 60% 40% 50% 50%;
+      color: #3f6b44;
+      margin-bottom: 1rem;
+      border: 3px solid white;
+    }
+
+    .service-item h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: #1a4d2e;
+    }
+
+    .service-item p {
+      color: #3e5e4b;
+    }
+
+    /* ----- team / key people (rayhan valley family) ----- */
+    .team-section {
+      padding: 2rem 3rem 3rem 3rem;
+      background: #eaf5ea;
+      border-top: 4px dashed #a6cb9a;
+    }
+
+    .team-section h2 {
+      font-size: 2.2rem;
+      color: #1f5a3e;
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 12px;
+    }
+
+    .team-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .person {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 1.8rem 1.8rem 1.5rem;
+      flex: 1 1 180px;
+      max-width: 230px;
+      border: 2px solid #afcd9c;
+      text-align: center;
+      box-shadow: 0 8px 0 #98b787;
+    }
+
+    .person i {
+      font-size: 3.5rem;
+      background: #f1e5ca;
+      padding: 18px;
+      border-radius: 50%;
+      color: #5b7344;
+    }
+
+    .person .name {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #1f452f;
+      margin: 0.7rem 0 0.2rem;
+    }
+
+    .person .role {
+      background: #cdddaa;
+      padding: 0.3rem 0.5rem;
+      border-radius: 30px;
+      color: #1d3927;
+      font-size: 0.9rem;
+    }
+
+    /* ----- gallery / valley impressions (small) ----- */
+    .glimpse {
+      padding: 2rem 3rem 2.5rem;
+      background: #fcfbf0;
+    }
+
+    .glimpse h3 {
+      font-size: 2rem;
+      color: #315e38;
+      margin-bottom: 1.2rem;
+    }
+
+    .image-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .image-row .img-placeholder {
+      background: #c5dbc0;
+      height: 120px;
+      flex: 1 1 150px;
+      border-radius: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d653f;
+      font-weight: 600;
+      border: 3px solid #a1b895;
+      box-shadow: 0 7px 0 #96ab86;
+      gap: 10px;
+      font-size: 1.1rem;
+    }
+
+    .image-row .img-placeholder i {
+      font-size: 2rem;
+    }
+
+    /* ----- footer (personal establishment touch) ----- */
+    .footer-rayhan {
+      background: #2c5d47;
+      color: #f0f7e6;
+      padding: 1.8rem 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 5px solid #b8cf9a;
+    }
+
+    .footer-rayhan .copy {
+      font-size: 1.1rem;
+    }
+
+    .footer-rayhan i {
+      color: #fbd590;
+      margin: 0 4px;
+    }
+
+    .est-credit {
+      background: #17442f;
+      padding: 0.5rem 1.5rem;
+      border-radius: 60px;
+      color: #e0eecb;
+    }
+
+    /* additional malayalam / personal text style */
+    .mallu-tag {
+      font-size: 1.1rem;
+      background: #fdefbe;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+<div class="valley-wrap">
+  <!-- header with name "Rayhan Valley" -->
+  <div class="rayhan-header">
+    <h1>
+      <i class="fa-regular fa-mountain"></i> 
+      Rayhan Valley
+    </h1>
+    <div class="subhead-est">
+      <i class="fa-regular fa-tree"></i>
+      <span>എന്റെ സ്ഥാപനം — My personal establishment</span>
+      <span class="est-badge"><i class="fa-regular fa-star"></i> est. 2018</span>
+    </div>
+    <div style="margin-top: 0.8rem;">
+      <span class="mallu-tag"><i class="fa-regular fa-heart"></i> റയ്ഹാൻ വാലി · ശാന്തിയുടെ താഴ്വര</span>
+    </div>
+  </div>
+
+  <!-- simple navigation (just design) -->
+  <div class="nav-valley">
+    <a href="#" class="active"><i class="fa-regular fa-house"></i> valley</a>
+    <a href="#"><i class="fa-regular fa-leaf"></i> സേവനങ്ങൾ</a>
+    <a href="#"><i class="fa-regular fa-users"></i> കുടുംബം</a>
+    <a href="#"><i class="fa-regular fa-calendar"></i> സംഭവങ്ങൾ</a>
+  </div>
+
+  <!-- about section with two columns -->
+  <div class="about-valley">
+    <div class="left-about">
+      <h2><i class="fa-regular fa-flag"></i> Rayhan Valley</h2>
+      <p><strong>റയ്ഹാൻ വാലി</strong> എന്റെ സ്വപ്ന സ്ഥാപനമാണ്. ഇവിടെ പ്രകൃതിയും കർഷകരും ഒത്തുചേരുന്നു. 2018-ൽ ഞാൻ ഈ താഴ്വര ആരംഭിച്ചത് നാടൻ കൃഷിക്കും സമൂഹത്തിനും വേണ്ടിയാണ്.</p>
+      <p>We offer organic farming experiences, nature retreats, and local craft workshops. Rayhan Valley is a space for learning, healing, and growing together — exactly as I envisioned.</p>
+      <div class="quote">
+        <i class="fa-regular fa-quote-right"></i>  എനിക്ക് നല്ല personal site, എന്റെ valley യെ ലോകത്തിന് കാണിക്കാൻ.
+      </div>
+    </div>
+    <div class="valley-card">
+      <h3><i class="fa-regular fa-compass"></i> വിശേഷങ്ങൾ</h3>
+      <div class="detail-line"><i class="fa-regular fa-location-dot"></i> <span>വയനാട്, കേരള · 3 ഏക്കർ</span></div>
+      <div class="detail-line"><i class="fa-regular fa-calendar"></i> <span>തുറക്കുന്നു: ഞായറാഴ്ച അടച്ചിടും</span></div>
+      <div class="detail-line"><i class="fa-regular fa-hand"></i> <span>സ്ഥാപകൻ: റയ്ഹാൻ കെ</span></div>
+      <div class="founder-tag"><i class="fa-regular fa-crown"></i> “എന്റെ valley, എന്റെ സന്തോഷം”</div>
+    </div>
+  </div>
+
+  <!-- services / what the establishment offers -->
+  <div class="services">
+    <h2><i class="fa-regular fa-seedling"></i> valley സേവനങ്ങൾ</h2>
+    <div class="service-grid">
+      <div class="service-item">
+        <i class="fa-regular fa-tractor"></i>
+        <h3>ഓർഗാനിക് ഫാം</h3>
+        <p>നേർത്ത കൃഷി, പച്ചക്കറി & ഔഷധ സസ്യങ്ങൾ</p>
+      </div>
+      <div class="service-item">
+        <i class="fa-regular fa-people-group"></i>
+        <h3>വർക്ക്‌ഷോപ്പ്</h3>
+        <p>കുട്ടികൾക്കും മുതിർന്നവർക്കും പ്രകൃതി പാഠങ്ങൾ</p>
+      </div>
+      <div class="service-item">
+        <i class="fa-regular fa-campground"></i>
+        <h3>വാലി സ്റ്റേ</h3>
+        <p>മൂന്ന് കുടിൽ · ശാന്തമായ താമസം, നക്ഷത്ര നിരീക്ഷണം</p>
+      </div>
+      <div class="service-item">
+        <i class="fa-regular fa-basket-shopping"></i>
+        <h3>നാടൻ ഉത്പന്നങ്ങൾ</h3>
+        <p>തേൻ, മസാലകൾ, കൈത്തറി — നേരിട്ട് വാങ്ങാം</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- team / key people -->
+  <div class="team-section">
+    <h2><i class="fa-regular fa-user-group"></i> കുടുംബം (valley team)</h2>
+    <div class="team-flex">
+      <div class="person">
+        <i class="fa-regular fa-user-tie"></i>
+        <div class="name">റയ്ഹാൻ</div>
+        <div class="role">സ്ഥാപകൻ, കർഷകൻ</div>
+      </div>
+      <div class="person">
+        <i class="fa-regular fa-user-nurse"></i>
+        <div class="name">ഷാഹിന</div>
+        <div class="role">ഹെർബൽ ഗാർഡൻ</div>
+      </div>
+      <div class="person">
+        <i class="fa-regular fa-user-graduate"></i>
+        <div class="name">ജോമോൻ</div>
+        <div class="role">വർക്ക്‌ഷോപ്പ് കോ-ഓർഡിനേറ്റർ</div>
+      </div>
+      <div class="person">
+        <i class="fa-regular fa-hand-peace"></i>
+        <div class="name">അമ്മിണി</div>
+        <div class="role">കൈത്തറി & കരകൗശലം</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- small impression gallery (just design) -->
+  <div class="glimpse">
+    <h3><i class="fa-regular fa-image"></i> താഴ്വരയുടെ ഓർമകൾ</h3>
+    <div class="image-row">
+      <div class="img-placeholder"><i class="fa-regular fa-tree"></i> പുൽമേട്</div>
+      <div class="img-placeholder"><i class="fa-regular fa-sun-plant-wilt"></i> കൃഷി</div>
+      <div class="img-placeholder"><i class="fa-regular fa-tent"></i> കുടിൽ</div>
+      <div class="img-placeholder"><i class="fa-regular fa-fire"></i> സന്ധ്യ</div>
+    </div>
+    <p style="margin-top: 1.4rem; background: #dbefd3; padding: 0.5rem 1.5rem; border-radius: 40px; display: inline-block;">
+      <i class="fa-regular fa-camera"></i> #rayhanvalley · ഒട്ടേറെ ചിത്രങ്ങൾ
+    </p>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-rayhan">
+    <div class="copy">
+      <i class="fa-regular fa-copyright"></i> 2025 റയ്ഹാൻ വാലി — എന്റെ സ്ഥാപനം
+    </div>
+    <div class="est-credit">
+      <i class="fa-regular fa-message"></i> എനിക്ക് നല്ല personal web site
+    </div>
+    <div>
+      <i class="fa-regular fa-leaf"></i> valley@rayhan.in
+    </div>
+  </div>
+</div>
+<!-- tiny credit / explanation (can be removed) -->
+<div style="max-width:1200px; margin: 1rem auto 0; text-align: center; font-size: 0.9rem; background: #fff5e2; padding: 0.6rem 1rem; border-radius: 90px; color: #2f5a44;">
+  <i class="fa-regular fa-heart"></i> Rayhan Valley — personal establishment site · full HTML, pure frontend demo
+</div>
+</body>
+</html>
